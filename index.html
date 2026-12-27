@@ -259,6 +259,24 @@
   @media(max-width:380px){.sticky-button{padding:.65rem .75rem;font-size:.9rem}.sticky-button svg{width:19px;height:19px}.whatsapp-float{gap:.5rem;padding:.6rem}.sticky-copy small{font-size:.75rem}.steps{grid-template-columns:1fr}}
   @media(prefers-reduced-motion:reduce){.button,.sticky-button{transition:none}.hero-actions .whatsapp-demo{animation:none}}
 </style>
+<link rel="alternate" hreflang="en-MY" href="https://audio.lahbamalaysia.com/">
+<link rel="alternate" hreflang="zh-Hans-MY" href="https://audio.lahbamalaysia.com/zh.html">
+<link rel="alternate" hreflang="ms-MY" href="https://audio.lahbamalaysia.com/bm.html">
+<link rel="alternate" hreflang="x-default" href="https://audio.lahbamalaysia.com/">
+<style id="language-selector-layout">
+ .top{flex-wrap:wrap}
+ .language-switch{display:inline-flex;gap:.25rem;align-items:center;flex-wrap:nowrap;padding:.2rem;border:1px solid #666947;border-radius:999px;background:#21241b}
+ .language-switch .language-option{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:.45rem .65rem;line-height:1.3;font-size:.85rem;font-weight:800;min-height:40px;min-width:46px;white-space:nowrap;text-decoration:none;color:#f7f4e8}
+ .language-switch .language-option.is-active{background:var(--gold);color:#151515}
+ .language-switch .language-option:hover{color:#fff;background:#393e2c}.language-switch .language-option.is-active:hover{color:#151515;background:#ffe173}
+ .language-switch .language-option:focus-visible{outline-offset:2px}
+ :lang(zh) h1,:lang(zh) h2{letter-spacing:normal}
+ :lang(zh) .hero h1{line-height:1.15}
+ :lang(ms) .hero h1{font-size:clamp(2.7rem,5.5vw,5rem);line-height:1.05}
+ :lang(ms) .sticky-button{font-size:.9rem}
+ @media(max-width:780px){.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4rem .6rem;align-items:center}.brand{width:100%;justify-content:flex-start}.brand span{font-size:.72rem;line-height:1.25}.top>nav:not(.language-switch){grid-row:2;grid-column:1/-1;justify-content:center;gap:0 .85rem}.language-switch{justify-self:end;grid-row:1;grid-column:2;gap:.05rem}.language-switch .language-option{padding:.4rem .37rem;min-width:30px;font-size:.79rem}.logo{width:75px}.brand{gap:.35rem}:lang(ms) .hero h1{font-size:clamp(2.6rem,8.6vw,4.4rem)}}
+ @media(max-width:440px){.brand span{display:none}.brand .logo{width:94px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -272,6 +290,7 @@
     <nav aria-label="Page sections">
       <a href="#sound-assessment">Sound check</a><a href="#process">Process</a><a href="#installations">Installations</a><a href="#faq">FAQ</a>
     </nav>
+    <nav class="language-switch" aria-label="Choose language"><a href="/" lang="en-MY" hreflang="en-MY" class="language-option is-active" aria-current="page">English</a><a href="/zh.html" lang="zh-Hans-MY" hreflang="zh-Hans-MY" class="language-option">中文</a><a href="/bm.html" lang="ms-MY" hreflang="ms-MY" class="language-option">BM</a></nav>
   </div>
 </header>
 <main id="main">
@@ -319,7 +338,7 @@
     <div class="wrap selector-inner">
       <h2 id="selector-title">What's missing from your sound system?</h2>
       <p class="selector-intro" id="selector-intro">Tell us what you want to improve. We'll help you find the right solution. Select all that apply.</p>
-      <form id="sound-assessment-form">
+      <form id="sound-assessment-form" novalidate>
         <fieldset aria-labelledby="selector-title" aria-describedby="selector-intro">
         <label class="issue-card"><span class="issue-copy"><span class="issue-title">Weak bass</span><span class="issue-description">I want deeper and more controlled bass.</span></span><input type="checkbox" name="issue" value="Weak bass"></label>
         <label class="issue-card"><span class="issue-copy"><span class="issue-title">Unclear vocals</span><span class="issue-description">I want clearer vocals and a better soundstage.</span></span><input type="checkbox" name="issue" value="Unclear vocals"></label>
@@ -329,7 +348,8 @@
         </fieldset>
         <p class="selector-error" role="alert" hidden>Please select at least one sound issue.</p>
         <label class="vehicle-label" for="assessment-vehicle">What car do you drive?</label>
-        <input class="vehicle" id="assessment-vehicle" name="vehicle" placeholder="e.g. Toyota Alphard 40 2024" type="text" required maxlength="120">
+        <input class="vehicle" id="assessment-vehicle" name="vehicle" placeholder="e.g. Toyota Alphard 40 2024" type="text" required maxlength="120" aria-describedby="assessment-car-error">
+        <p id="assessment-car-error" class="selector-error" role="alert" hidden>Please enter your car model and year.</p>
         <button class="selector-submit" type="submit">Get personalised advice on WhatsApp</button>
         <p class="selector-note">We'll assess your current sound system before recommending upgrades.</p>
       </form>
@@ -490,6 +510,9 @@
   const assessmentForm = document.getElementById('sound-assessment-form');
   const assessmentError = assessmentForm.querySelector('.selector-error');
   const assessmentChoices = [...assessmentForm.querySelectorAll('input[type=checkbox]')];
+  const assessmentCar = assessmentForm.elements.vehicle;
+  const assessmentCarError = document.getElementById('assessment-car-error');
+  assessmentCar.addEventListener('input', () => { assessmentCarError.hidden = true; assessmentCar.removeAttribute('aria-invalid'); });
   assessmentChoices.forEach(choice => choice.addEventListener('change', () => {
     if (assessmentChoices.some(c => c.checked)) assessmentError.hidden = true;
   }));
@@ -498,7 +521,7 @@
     const issues = assessmentChoices.filter(c => c.checked).map(c => c.value);
     if (!issues.length) { assessmentError.hidden = false; assessmentChoices[0].focus(); return; }
     const car = assessmentForm.elements.vehicle.value.trim();
-    if (!car) { assessmentForm.elements.vehicle.focus(); return; }
+    if (!car) { assessmentCarError.hidden = false; assessmentCar.setAttribute('aria-invalid', 'true'); assessmentCar.focus(); return; }
     const message = ['Hi LAHBA, I would like advice on my sound system. (Audio website)', 'Car model and year: ' + car, 'Sound issues:', ...issues.map(issue => '• ' + issue)].join('\n');
     if (window.dataLayer) {
       (function(){ window.dataLayer.push(arguments); })('event', 'whatsapp_click', { button_position: 'sound_assessment' });

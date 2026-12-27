@@ -1,2 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://audio.lahbamalaysia.com/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://audio.lahbamalaysia.com/</loc><xhtml:link rel="alternate" hreflang="en-MY" href="https://audio.lahbamalaysia.com/"/><xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="https://audio.lahbamalaysia.com/zh.html"/><xhtml:link rel="alternate" hreflang="ms-MY" href="https://audio.lahbamalaysia.com/bm.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://audio.lahbamalaysia.com/"/></url>
+  <url><loc>https://audio.lahbamalaysia.com/zh.html</loc><xhtml:link rel="alternate" hreflang="en-MY" href="https://audio.lahbamalaysia.com/"/><xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="https://audio.lahbamalaysia.com/zh.html"/><xhtml:link rel="alternate" hreflang="ms-MY" href="https://audio.lahbamalaysia.com/bm.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://audio.lahbamalaysia.com/"/></url>
+  <url><loc>https://audio.lahbamalaysia.com/bm.html</loc><xhtml:link rel="alternate" hreflang="en-MY" href="https://audio.lahbamalaysia.com/"/><xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="https://audio.lahbamalaysia.com/zh.html"/><xhtml:link rel="alternate" hreflang="ms-MY" href="https://audio.lahbamalaysia.com/bm.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://audio.lahbamalaysia.com/"/></url>
+</urlset>
